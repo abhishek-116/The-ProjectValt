@@ -1,0 +1,55 @@
+{% extends 'navbar.html' %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extracted PDF Content</title>
+    <!-- <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome CSS Responsive Navigation menus  </title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    {%load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}"> -->
+</head>
+<body>
+    {% block content %}
+    <div class="bot">
+        <a href="http://127.0.0.1:8000/chat_with_pdf">
+            <img src="{% static 'images/bot.png' %}" alt="Image description">
+          </a>
+          
+        </div>
+    <div class="extracted-content-container">
+        <div class="extracted-detail-box">
+        <h2>Title: {{report_form.title}}</h2>
+            <a href="{% url 'summarize_pdf' report_form.id %}">
+                <button>Summarize</button>
+                </a>
+        
+        </div>
+        <div class="left-side">
+            {% for heading, content in content_dict.items %}
+            <div class="extracted-details">
+                {% if content %}
+                    <h2>{{ heading }}</h2>
+                    <p>{{ content|join:'' }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+        </div>
+        <div class="right-side">
+            <div class="project-report">
+            <h2>Project Report</h2></div>
+            {% if report_form.report %}
+                <!-- <a href="{{ media_url }}{{ report_form.report.url }}" target="_blank">
+                    <button>Download PDF</button>
+                </a> -->
+                <iframe src="{{ media_url }}{{ report_form.report.url }}" width="100%" height="100%"></iframe>
+            {% else %}
+                <p>No report found for this ID.</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endblock %}
+</body>
+</html>

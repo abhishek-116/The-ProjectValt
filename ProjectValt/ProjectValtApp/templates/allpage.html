@@ -1,0 +1,38 @@
+{% extends 'navbar.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome CSS Responsive Navigation menus  </title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    {%load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    {% block content %}
+    <div class="all-project-container">
+        <div class="all-project-logo">
+            <img src="static/images/all-project-logo.png" alt="hello">
+        </div>
+        <div class="all-project">
+            <div class="box-container4">
+                {% for project in projectss %}
+                <div class="box4">
+                    <div class="box_in_box4">
+                        <h2>Project Title</h2>
+                        <h3>{{ project.title}}</h3>
+                        <a href="{% url 'extract_content' project.id %}">
+                            <button>Project Detail</button>
+                        </a>
+                    </div>
+                    <img src="static/images/done_at_logo.png" alt="">
+                    <h5>SRI VENKATESHWARA COLLEGE OF ENGINEERING</h5>
+                    <h6>Vidyanagar, Bengaluru-562157 </h6>
+                    <p>Affiliated by A.I.C.T.E and approved by V.T.U) </p>
+                </div>  
+                {%endfor%} 
+              </div> 
+        </div>
+    </div>
+    {% endblock %}

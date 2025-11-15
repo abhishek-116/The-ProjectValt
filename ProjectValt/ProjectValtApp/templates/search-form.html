@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE PROJECT VALT</title>
+    {%load static %}
+    <style>
+       .overlay{
+                width: 100%;
+                height: 100vh;
+                background:linear-gradient(rgba(112, 100, 100, 0.744),rgba(115, 101, 101, 0.744)),url(static/images/search-bg.png);
+                position: fixed;
+                top: 0;
+                z-index: -1;
+                background-size: cover;
+                background-position: cover;
+                /* opacity: 0;fro hiding */
+                opacity: 0;
+                /* transition: 1s; */
+                
+            
+            }
+            .showoverlay{
+                opacity: 1;
+                z-index: 1;
+            }
+            .search-from{
+                width: 500px;
+                height: 200px;
+                border-radius: 20px;
+                text-align: center;
+                background-color: white;
+                padding: 10px 20px;
+                position: absolute;
+                left: 50%;
+                top: -20%;
+                z-index: 9;
+                transform:translate(-50%,-50%);
+                box-shadow: 5px 5px 5px rgb(34, 32, 32);
+                transition: 2s;
+
+
+            }
+            .search-from h2{
+                margin-top: 40px;
+                color: red;
+            }
+            .showsearch-from{
+                top: 15%;
+            }
+            .search-from input{
+                width: 400px;
+                margin-top: 15%;
+                /* border:1px solid rgb(83, 75, 75); */
+                border: none;
+                height: 50px;
+                border-radius: 22px;
+                padding: 0px 20px;
+                margin-bottom: 20px;
+                background-color: azure;
+                
+            }
+            .search-from input:hover{
+                box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2); 
+                
+            }
+            .search-from button{
+                width: 100px;
+                height: 30px;
+                font-size: 16px;
+                color: rgb(56, 50, 50);
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                
+            }
+            .search-from button:hover{
+                border: 1px solid black;
+            }
+            .search-from .cross{
+                position: absolute;
+                right: 0px;
+                width: 30px;
+                color: white;
+                line-height: 30px;
+                height: 30px;
+                background-color: none;
+                text-align: center;
+                top: 0px;
+                cursor: pointer;
+                margin-right: 5px;
+                margin-top: 10px;
+                text-align: right;
+            }
+            .search-from .cross img{
+                width: 30px;
+            }
+    </style>
+</head>
+<body>
+<div class="overlay"></div>
+<div class="search-from">
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="query" placeholder="Search your interest.....">
+    <button type="submit">Search</button>
+    <div class="cross">
+        <img src="static/images/cross_logo.png" alt=""></div>
+</form>
+<h2>Click on Cross or Anywhere to go back</h2>
+</div>
+<script>
+    window.onload = function() {
+            showModel();
+        };
+        
+        function showModel() {
+            document.querySelector('.overlay').classList.add('showoverlay');
+            document.querySelector('.search-from').classList.add('showsearch-from');
+
+            // Change the URL to the summarize page
+            //window.history.pushState(null, '', '/summarize/6/'); // Change to your desired URL
+        }
+
+        function closeModel() {
+            // Hide the modal
+            document.querySelector('.overlay').classList.remove('showoverlay');
+            document.querySelector('.search-from').classList.remove('showsearch-from');
+
+            // Go back to the previous URL
+            window.history.back();
+        }
+
+        var closeButton = document.querySelector(".cross");
+        closeButton.addEventListener("click", closeModel);
+        document.querySelector('.overlay').addEventListener('click', closeModel);
+</script>
+</body>
+</html>

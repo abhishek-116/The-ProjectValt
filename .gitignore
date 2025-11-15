@@ -1,0 +1,62 @@
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+.env
+# === Virtual Environment ===
+env/
+venv/
+ENV/
+.venv/
+
+# === Django ===
+*.log
+db.sqlite3
+staticfiles/
+media/
+
+# === Byte-compiled / optimized / DLL files ===
+*.dll
+*.so
+*.dylib
+*.lib
+
+# === AI / ML Models ===
+*.gguf
+*.bin
+*.pt
+*.safetensors
+*.ckpt
+
+# === Videos / Large Media ===
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# === OS Files ===
+.DS_Store
+Thumbs.db
+
+# === IDE / Editor ===
+.vscode/
+.idea/
+
+# === Build / Cache ===
+*.egg-info/
+dist/
+build/
+pip-wheel-metadata/
+
+# === Node (if present) ===
+node_modules/
+
+# === Other large / unwanted files ===
+*.zip
+*.tar
+*.gz
+*.7z

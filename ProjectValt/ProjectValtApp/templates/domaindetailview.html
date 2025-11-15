@@ -1,0 +1,59 @@
+{% extends 'navbar.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <title>Awesome CSS Responsive Navigation menus  </title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    {%load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}"> -->
+</head>
+<body>
+    {% block content %}
+    <div class="bot">
+        <a href="http://127.0.0.1:8000/chat_with_pdf">
+            <img src="{% static 'images/bot.png' %}" alt="Image description">
+          </a>
+          
+        </div>
+    <div class="main-container">
+        <!-- <img src="static/images/project-logo.png" alt=""> -->
+        
+        <div class="sidebar1">
+            
+            <img src="/media/{{ domains.logo }}" alt="{{domains.name}}">
+            <h1>{{domains.name}}</h1>
+            <h2>Domain-Projects</h2>
+            <h3>Views</h3>
+            <div class="sidebar1img">
+                <img src="{% static 'images/Domain_list_project_logo.png' %}" alt="">
+            </div>
+        </div>
+        
+        <div class="mainbar1">
+            <div class="domain-project-list">
+            
+             {% for project in projects %}
+                <div class="box3">
+                    <div class="box_in_box3">
+                         <h2>Project Title</h2>
+                         <h3>{{ project.title }}</h3>
+                         <a href="{% url 'extract_content' project.id %}">
+                         <button>Project Detail</button>
+                        </a>
+                    </div>
+                    <!-- <img src="static/images/done_at_logo.png" alt=""> -->
+                    <img src="{% static 'images/done_at_logo.png' %}" alt="">
+                    <!-- {% static 'my_app/images/my_image.jpg' %} -->
+                    <h5>SRI VENKATESHWARA COLLEGE OF ENGINEERING</h5>
+                    <h6>Vidyanagar, Bengaluru-562157 </h6>
+                    <p>Affiliated by A.I.C.T.E and approved by V.T.U) </p>
+                </div>
+             {% endfor %}
+            </div>
+           
+        </div>
+    </div>
+        {% endblock %}
+        

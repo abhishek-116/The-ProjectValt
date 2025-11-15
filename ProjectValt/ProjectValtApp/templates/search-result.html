@@ -1,0 +1,50 @@
+{% extends 'navbar.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome CSS Responsive Navigation menus  </title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    {%load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    {% block content %}
+<div class="search-container">
+    <div class="query">
+        <h2>You searched for: "{{ query }}"</h2>
+    </div>
+    {% if results %}
+       <div class="search-result">
+          <h2>Available Projects</h2>
+        </div>
+    </div>
+        <div class="project-list-container">
+            <div class="box-container5">
+                {% for result in results %}
+                <div class="box5">
+                    <div class="box_in_box5">
+                       <!-- <h2> Project ID: {{ result.0 }}-{{result.1}}-{{result.2}}</h2> -->
+                        <h2>Project Title</h2>
+                        <h3>{{result.2}}</h3>
+                        <a href="{% url 'extract_content' result.1 %}">
+                            <button>Project Detail</button>
+                        </a>
+                    </div>
+                <!-- </div> -->
+                <img src="static/images/done_at_logo.png" alt="">
+                    <h5>SRI VENKATESHWARA COLLEGE OF ENGINEERING</h5>
+                    <h6>Vidyanagar, Bengaluru-562157 </h6>
+                    <p>Affiliated by A.I.C.T.E and approved by V.T.U) </p>
+                    </div>  
+                {% endfor %}
+                {% else %}
+                <p>No results found.</p>
+            {% endif %}
+            </div>
+
+</div>
+{% endblock %}
+</body>
+</html>

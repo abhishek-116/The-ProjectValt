@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome CSS Responsive Navigation menus  </title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    {%load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        video::-webkit-media-controls {
+            display: none; /* Hide controls for WebKit-based browsers (Chrome, Safari) */
+        }
+       
+    </style>
+</head>
+<body>
+    
+
+    <header>
+        <input type ="checkbox" name ="" id ="chk1">
+        <div class="logo"><h1>ProjectValt</h1></div>
+            <div class="search-box">
+                    <a href="{% url 'search' %}">
+                        <button class="see-all"><i class="fa fa-search"></i></button>
+                    </a>  </div>
+            </div>
+            <ul>
+                <li><a href="#home-section-view">Home</a></li>
+                <li><a href="#domain-section-view">Domains</a></li>
+                <li><a href="#list-project-section-view">Projects</a></li>
+                <li><a href="#extra-content-section-view">About us</a></li>
+                <li>
+                    <a href="#"><i class="fa fa-facebook"></i></a>
+                    <a href="#"><i class="fa fa-twitter"></i></a>
+                    <a href="#"><i class="fa fa-instagram"></i></a>
+                     
+                </li>
+            </ul>
+            <div class="menu">
+                <label for="chk1">
+                    <i class="fa fa-bars"></i>
+                </label>
+            </div>
+    </header>
+    <div class="bot">
+    <a href="http://127.0.0.1:8000/chat_with_pdf">
+        <img src="static/images/bot.png" alt="Image description">
+      </a>
+    </div>
+    <section class="home-section" id="home-section-view">
+    <div class="home-content"><h1>Welcome to ProjectValt</h1>
+    <h3>A Repository for the Students Project Reports</h3></div>
+    <video autoplay muted loop  class="background-video">
+        <source src="static/SVCE BG.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    </section>
+    <section class="project-section">
+        <div class="trending">
+            <img src="static/images/trending_logo.png" alt="hello">
+        </div>
+        <div class="trending_project">
+            <div class="box-container">
+                {% for project in projects %}
+                <div class="box">
+                    <div class="box_in_box">
+                        <h2>Project Title</h2>
+                        <h3>{{ project.title}}</h3>
+                        <a href="{% url 'extract_content' project.id %}">
+                            <button>Project Detail</button>
+                        </a>
+                        
+                    </div>
+                    <img src="static/images/done_at_logo.png" alt="">
+                    <h5>SRI VENKATESHWARA COLLEGE OF ENGINEERING</h5>
+                    <h6>Vidyanagar, Bengaluru-562157 </h6>
+                    <p>Affiliated by A.I.C.T.E and approved by V.T.U) </p>
+                </div>  
+                {%endfor%}          
+              </div> 
+        </div>
+    </section>
+    <section class="domain-section" id="domain-section-view">
+        <div class="domain-content">
+            <h2>Explore Wide Categories Of Projects</h2>
+        </div>
+        <div class="box-container1">
+            {% for domain in domains %}
+            <div class="box1">
+                <img src="/media/{{ domain.logo }}" alt="{{domain.name}}" >
+                <h3>{{domain.name}}</h3>
+                <a href="{% url 'register_with_domain' domain.id %}">
+                    <button>Explore it ...</button>
+                </a>
+            </div>
+            {%endfor%}
+           
+            
+        
+          </div>
+    </section>
+    <section class="list-project-section" id="list-project-section-view">
+        <div class="project-logo">
+            <img src="static/images/project-logo.png" alt="">
+        </div>
+        <div class="sidebar">
+            <!-- <h2>Sidebar</h2>
+            <h3>mdm</h3> -->
+            <img src="static/images/Sidebar_logo.png" alt="Unable to load">
+            <h2>"Develop a passion for learning. If you do, you will never cease to grow"</h2>
+            <h3>--Anthony J. d'Angelo</h3>
+            <img src="static/images/side_logo_down.png" alt="">
+            
+           
+          </div>
+        <div class="mainbar">
+            <div class="box-container2">
+                {% for project in projectss %}
+                <div class="box2">
+                    <div class="box_in_box2">
+                        <h2>Project Title</h2>
+                        <h3>{{ project.title}}</h3>
+                        <a href="{% url 'extract_content' project.id %}">
+                            <button>Project Detail</button>
+                        </a>
+                    </div>
+                    <img src="static/images/done_at_logo.png" alt="">
+                    <h5>SRI VENKATESHWARA COLLEGE OF ENGINEERING</h5>
+                    <h6>Vidyanagar, Bengaluru-562157 </h6>
+                    <p>Affiliated by A.I.C.T.E and approved by V.T.U) </p>
+                    </div>  
+                    {%endfor%}        
+              </div> 
+              <div class="see">
+              <a href="{% url 'all-project' %}">
+                <button class="see-all">See All</button>
+            </a>  </div>
+        </div>
+         
+    </section>
+    <section class="extra-content-section" id="extra-content-section-view">
+        <h1>About us</h1>
+        <div class="about-content">
+            <h2>Welcome to ProjectValt, your one-stop platform for discovering a world of innovative projects created by Sri Venkateshwara College of Engineering, Bengaluru, students.We're passionate about empowering students and fostering a vibrant community of learners.  Our mission is to create a space where students can showcase their work, and inspire the next generation of innovators. By bringing together diverse projects from various departments, we aim to spark creativity, innovations, and real-world impact.  </h2>
+            <h3>Join us in revolutionizing education and shaping the future!</h3>
+            <h4>Be happy... ,Be good... ,Be innovative</h4>
+            <p style="color: white;">__________</p>
+
+        </div>
+        <!-- <h1>Our Team</h1>
+        <div class="profile">
+        <ul class="list">
+            <li class="item">
+              <div class="front">
+                <img src="static/images/abhishek.png" alt="">
+                <h2>Abhishek Pandey</h2>
+                <h3>USN: 1VE21CS004</h3>
+              </div>
+              <div class="back">
+                <div class="back-content">
+                    <h2>Atul Rathore</h2>
+                    <p>bearing usn</p>
+                    <h3>1VE21CS023</h3>
+                </div>
+              </div>
+            </li>
+            <li class="item">
+              <div class="front">
+                <img src="static/images/123.png" alt="">
+                <h2>Atul Rathore</h2>
+                <h3>USN: 1VE21CS023</h3>
+              </div>
+              <div class="back"><div class="back-content">
+                <h2>Abhishek Pandey</h2>
+                <p>bearing usn</p>
+                <h3>1VE21CS004</h3>
+            </div></div>
+            </li>
+            <li class="item">
+              <div class="front">
+                <img src="static/images/123.png" alt="">
+                <h2>Aruna Mrutyunjay Badiger</h2>
+                <h3>USN: 1VE21CS020</h3>
+            </div>
+              <div class="back"><div class="back-content">
+                <h2>Abhishek Pandey</h2>
+                <p>bearing usn</p>
+                <h3>1VE21CS004</h3>
+            </div></div>
+            </li>
+            <li class="item">
+              <div class="front">
+                <img src="static/images/123.png" alt="">
+                <h2>Abhishek Pandey</h2>
+                <h3>USN: 1VE21CS004</h3>
+            </div>
+              <div class="back"><div class="back-content">
+                <h2>Abhishek Pandey</h2>
+                <p>bearing usn</p>
+                <h3>1VE21CS004</h3>
+            </div></div>
+            </li> -->
+            <!-- <li class="item">
+              <div class="front">Front</div>
+              <div class="back">Back</div>
+            </li> -->
+          </ul>
+        </div>
+    </section>
+    
+  
+</body>
+</html>
